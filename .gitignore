@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.log
+*.pid
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.pem
+*.key
+*.pfx
+*.p12
+.DS_Store

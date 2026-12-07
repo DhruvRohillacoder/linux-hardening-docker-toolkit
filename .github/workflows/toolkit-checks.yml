@@ -1,0 +1,27 @@
+name: Toolkit Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck
+      - name: Check hardening script syntax
+        run: bash -n hardening/ubuntu-baseline.sh
+      - name: Lint hardening script
+        run: shellcheck hardening/ubuntu-baseline.sh
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+      - name: Build static site image
+        run: docker build --tag linux-hardening-docker-toolkit:ci .
